@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B & B Enterprises - Home Care Products</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+header{background:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+header h1{font-size:20px;color:#1a2e35}
+.bag{background:#0f766e;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:bold;font-size:15px}
+.hero{background:#0f766e;color:#fff;text-align:center;padding:36px 16px}
+.hero h2{font-size:34px;line-height:1.2}
+.hero p{margin-top:10px;opacity:.9}
+.hero button{margin-top:18px;background:#fff;color:#0f766e;border:none;padding:12px 20px;border-radius:10px;font-weight:bold}
+.wrap{padding:16px;background:#f6fbfb}
+.card{background:#fff;border-radius:18px;overflow:hidden;margin-bottom:20px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.card img{width:100%;height:280px;object-fit:cover}
+.info{padding:18px}
+.tag{color:#64748b;letter-spacing:1px;font-size:13px;text-transform:uppercase}
+.info h3{font-size:26px;margin:8px 0;color:#1a2e35}
+.info p{color:#475569;line-height:1.5}
+.opts{display:flex;gap:8px;margin:14px 0}
+.opts button{padding:8px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff}
+.opts button.active{border-color:#0f766e;background:#e6fffa;color:#0f766e;font-weight:bold}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-size:28px;font-weight:bold}
+.price span{font-size:15px;color:#64748b;font-weight:normal}
+.add{background:#0f172a;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:bold}
+footer{background:#0f766e;color:#fff;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header><h1>B & B Enterprises</h1><button class="bag" onclick="showBag()">🛍️ Order Bag (<span id="count">0</span>)</button></header>
+<div class="hero"><h2>Quality Cleaning Products<br>for Every Home</h2><p>Keep your home fresh, clean and hygienic!</p><button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore Products</button></div>
+
+<div class="wrap" id="products">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1585421514738-01798e348b17?w=800&q=80">
+<div class="info"><div class="tag">Laundry Care</div><h3>Liquid Detergent</h3><p>Low-foam high-efficiency wash formula for top-load, front-load, and bucket washing.</p>
+<div class="opts"><button class="active" onclick="setPrice(this,120,'1 Litre')">1 Litre ₹120</button><button onclick="setPrice(this,500,'5 Litre Can')">5 Litre Can ₹500</button></div>
+<div class="price-row"><div class="price" id="p1">₹120 <span>/ 1 Litre</span></div><button class="add" onclick="addToBag('Liquid Detergent')">Add to Bag</button></div>
+</div></div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=800&q=80">
+<div class="info"><div class="tag">Floor & Surface</div><h3>Fragrant Floor Cleaner</h3><p>Lemon Fresh, Jasmine Bloom & Rose Blossom - Long lasting fragrance, kills 99.9% germs.</p>
+<div class="opts"><button class="active" onclick="setPrice2(this,99)">1 Litre ₹99</button><button onclick="setPrice2(this,420)">5 Litre ₹420</button></div>
+<div class="price-row"><div class="price" id="p2">₹99 <span>/ 1 Litre</span></div><button class="add" onclick="addToBag('Floor Cleaner')">Add to Bag</button></div>
+</div></div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1584813470613-5b1c1cad3d69?w=800&q=80">
+<div class="info"><div class="tag">Kitchen Care</div><h3>Dishwash Liquid</h3><p>Powerful grease cut formula, gentle on hands. Lemon & Active Gel.</p>
+<div class="price-row"><div class="price">₹85 <span>/ 500ml</span></div><button class="add" onclick="addToBag('Dishwash Liquid')">Add to Bag</button></div>
+</div></div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=800&q=80">
+<div class="info"><div class="tag">Bathroom Care</div><h3>Toilet Cleaner</h3><p>Thick gel, removes stains & kills germs. Fresh Blue.</p>
+<div class="price-row"><div class="price">₹110 <span>/ 1 Litre</span></div><button class="add" onclick="addToBag('Toilet Cleaner')">Add to Bag</button></div>
+</div></div>
+
+</div>
+<footer><h3>B & B Enterprises</h3><p>Gudiyattam, Tamil Nadu<br>Order on WhatsApp - Fast Delivery</p><p style="margin-top:10px;opacity:.8">© 2026 B & B Enterprises</p></footer>
+<script>
+let count=0;
+function addToBag(name){count++;document.getElementById('count').innerText=count;alert(name+' added to bag! 🛍️')}
+function showBag(){alert('Your Bag has '+count+' items. WhatsApp la order pannunga!')}
+function setPrice(btn,price,label){document.getElementById('p1').innerHTML='₹'+price+' <span>/ '+label+'</span>';btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function setPrice2(btn,price){document.getElementById('p2').innerHTML='₹'+price+' <span>/ 1 Litre</span>';btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+</script>
+</body>
+</html>
